@@ -6,10 +6,12 @@ public class ShoppingCartTest {
 
     ShoppingCart shoppingCart;
 
+    Product product;
+
     @Test
     void addProductToShoppingCart(){
 
-        shoppingCart.add();
+        shoppingCart.add(product);
 
     }
 
