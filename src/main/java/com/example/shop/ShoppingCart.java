@@ -10,4 +10,8 @@ public class ShoppingCart {
     public void add(Product product) {
         products.add(product);
     }
+
+    public List<Product> getProducts() {
+        return products;
+    }
 }
