@@ -5,10 +5,14 @@ import java.util.List;
 
 public class ShoppingCart {
 
-    List<Product> products = new ArrayList<Product>();
+    List<Product> products = new ArrayList<>();
 
-    public void add(Product product) {
+    public void addProduct(Product product) {
         products.add(product);
+    }
+
+    public void removeProduct(Product product){
+        products.remove(product);
     }
 
     public List<Product> getProducts() {
