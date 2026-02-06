@@ -1,6 +1,7 @@
 package com.example.shop;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,7 +26,7 @@ public class ShoppingCart {
         for(Product p : products)
             sum = sum.add(p.price);
 
-        return sum;
+        return sum.setScale(2, RoundingMode.HALF_UP);
     }
 
     public void applyDiscountToProduct(Product product, double discountPercentage) {
