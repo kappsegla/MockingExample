@@ -42,4 +42,14 @@ class ShoppingCartTest {
 
         assertThat(shoppingCart.getTotalPrice()).isEqualTo(10);
     }
+
+    @Test
+    void appliedDiscountLowersProductPrice() {
+        shoppingCart = new ShoppingCart();
+        product = new Product(10);
+
+        shoppingCart.applyDiscount(product, 25);
+
+        assertThat(shoppingCart.getTotalPrice()).isEqualTo(7.5);
+    }
 }
