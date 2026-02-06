@@ -34,4 +34,13 @@ class ShoppingCartTest {
         shoppingCart.removeProduct(product);
         assertThat(shoppingCart.getProducts()).isEmpty();
     }
+
+    @Test
+    void calculateTotalPriceCorrectly() {
+        shoppingCart = new ShoppingCart();
+        product = new Product();
+        Product product2 = new Product();
+
+        assertThat(shoppingCart.getTotalPrice()).isEqualTo(45);
+    }
 }
