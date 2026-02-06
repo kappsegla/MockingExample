@@ -16,7 +16,7 @@ class ShoppingCartTest {
     @Test
     void addProductToShoppingCart(){
         shoppingCart = new ShoppingCart();
-        product = new Product();
+        product = new Product(10);
 
         shoppingCart.addProduct(product);
 
@@ -26,7 +26,7 @@ class ShoppingCartTest {
     @Test
     void removeProductFromShoppingCart() {
         shoppingCart = new ShoppingCart();
-        product = new Product();
+        product = new Product(10);
 
         shoppingCart.addProduct(product);
         assertThat(shoppingCart.getProducts()).hasSize(1);
@@ -38,9 +38,9 @@ class ShoppingCartTest {
     @Test
     void calculateTotalPriceCorrectly() {
         shoppingCart = new ShoppingCart();
-        product = new Product();
-        Product product2 = new Product();
+        product = new Product(10);
+        Product product2 = new Product(10);
 
-        assertThat(shoppingCart.getTotalPrice()).isEqualTo(45);
+        assertThat(shoppingCart.getTotalPrice()).isEqualTo(20);
     }
 }
