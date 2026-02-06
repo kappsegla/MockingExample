@@ -3,10 +3,20 @@ package com.example.shop;
 import java.math.BigDecimal;
 
 public class Product {
+    String name;
     BigDecimal price;
 
-    public Product(BigDecimal price){
+    public Product(String name, BigDecimal price){
+        this.name = name;
         this.price = price;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public BigDecimal getPrice() {
