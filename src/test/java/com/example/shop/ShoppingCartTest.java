@@ -44,12 +44,22 @@ class ShoppingCartTest {
     }
 
     @Test
-    void appliedDiscountShouldLowerProductPrice() {
+    void discountShouldLowerProductPrice() {
         shoppingCart = new ShoppingCart();
         product = new Product(10);
 
         shoppingCart.applyDiscountToProduct(product, 25);
 
         assertThat(product.getPrice()).isEqualTo(7.5);
+    }
+
+    @Test
+    void discountShouldLowerShoppingCartsTotalPrice() {
+        shoppingCart = new ShoppingCart();
+        product = new Product(10);
+        Product 2 = new Product(10);
+
+        shoppingCart.applyDiscountToCart(25);
+        assertThat(shoppingCart.getTotalPrice()).isEqualTo(15);
     }
 }
