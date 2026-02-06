@@ -67,6 +67,6 @@ class ShoppingCartTest {
         shoppingCart.addProduct(product2);
 
         shoppingCart.applyDiscountToCart(33);
-        assertThat(shoppingCart.getTotalPrice()).isEqualTo(BigDecimal.valueOf(13.40));
+        assertThat(shoppingCart.getTotalPrice()).isEqualTo(BigDecimal.valueOf(13.4));
     }
 }
