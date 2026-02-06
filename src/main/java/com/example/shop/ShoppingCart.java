@@ -26,7 +26,7 @@ public class ShoppingCart {
         for(Product p : products)
             sum = sum.add(p.price);
 
-        return sum.setScale(2, RoundingMode.HALF_UP).stripTrailingZeros();
+        return sum.setScale(2, RoundingMode.HALF_UP);
     }
 
     public void applyDiscountToProduct(Product product, double discountPercentage) {

@@ -40,14 +40,14 @@ class ShoppingCartTest {
 
     @Test
     void calculateTotalPriceCorrectly() {
-        assertThat(shoppingCart.getTotalPrice()).isEqualTo(BigDecimal.valueOf(10));
+        assertThat(shoppingCart.getTotalPrice()).isEqualByComparingTo("10");
     }
 
     @Test
     void discountShouldLowerProductPrice() {
         shoppingCart.applyDiscountToProduct(product, 25);
 
-        assertThat(product.getPrice()).isEqualTo(BigDecimal.valueOf(7.5));
+        assertThat(product.getPrice()).isEqualByComparingTo("7.5");
     }
 
     @Test
@@ -56,6 +56,6 @@ class ShoppingCartTest {
         shoppingCart.addProduct(product2);
 
         shoppingCart.applyDiscountToCart(33);
-        assertThat(shoppingCart.getTotalPrice()).isEqualTo(BigDecimal.valueOf(13.4));
+        assertThat(shoppingCart.getTotalPrice()).isEqualByComparingTo("13.4");
     }
 }
