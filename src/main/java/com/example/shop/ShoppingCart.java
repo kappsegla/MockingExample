@@ -26,4 +26,11 @@ public class ShoppingCart {
 
         return sum;
     }
+
+    public void applyDiscountToProduct(Product product, double discountPercentage) {
+        double discountPrice = product.price * (1 - discountPercentage / 100);
+        product.setPrice(discountPrice);
+    }
+
+
 }
