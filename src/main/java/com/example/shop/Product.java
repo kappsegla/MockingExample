@@ -1,17 +1,19 @@
 package com.example.shop;
 
-public class Product {
-    double price;
+import java.math.BigDecimal;
 
-    public Product(double price){
+public class Product {
+    BigDecimal price;
+
+    public Product(BigDecimal price){
         this.price = price;
     }
 
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(double price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 }

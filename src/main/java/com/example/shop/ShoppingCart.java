@@ -1,5 +1,6 @@
 package com.example.shop;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,18 +20,25 @@ public class ShoppingCart {
         return products;
     }
 
-    public double getTotalPrice(){
-        double sum = 0;
+    public BigDecimal getTotalPrice(){
+        BigDecimal sum = BigDecimal.ZERO;
         for(Product p : products)
-            sum += p.price;
+            sum = sum.add(p.price);
 
         return sum;
     }
 
     public void applyDiscountToProduct(Product product, double discountPercentage) {
-        double discountPrice = product.price * (1 - discountPercentage / 100);
+        BigDecimal originalPrice = product.price;
+        BigDecimal discountPrice = originalPrice
+                .multiply(BigDecimal.valueOf(1 - discountPercentage / 100));
+
         product.setPrice(discountPrice);
     }
 
 
+    public void applyDiscountToCart(double discountPercentage) {
+        for(Product p : products)
+            applyDiscountToProduct(p, discountPercentage);
+    }
 }
