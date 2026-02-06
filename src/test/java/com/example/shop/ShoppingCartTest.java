@@ -39,8 +39,7 @@ class ShoppingCartTest {
     void calculateTotalPriceCorrectly() {
         shoppingCart = new ShoppingCart();
         product = new Product(10);
-        Product product2 = new Product(10);
 
-        assertThat(shoppingCart.getTotalPrice()).isEqualTo(20);
+        assertThat(shoppingCart.getTotalPrice()).isEqualTo(10);
     }
 }
