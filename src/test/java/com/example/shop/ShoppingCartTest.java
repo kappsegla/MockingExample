@@ -71,4 +71,17 @@ class ShoppingCartTest {
         shoppingCart.applyDiscountToCart(discountPercentage);
         assertThat(shoppingCart.getTotalPrice()).isEqualByComparingTo(expectedValue);
     }
+
+    /**
+     * Expected size 5 since one product is added to cart in BeforeEach
+     */
+    @Test
+    void shouldBeAbleToSpecifyHowManyProductsToAdd() {
+        BigDecimal price = BigDecimal.valueOf(4);
+        Product banana = new Product("banana", price);
+
+        shoppingCart.addSeveralProducts(banana, 4);
+
+        assertThat(shoppingCart.products).hasSize(5);
+    }
 }
