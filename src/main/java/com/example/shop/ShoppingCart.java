@@ -1,14 +1,14 @@
 package com.example.shop;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ShoppingCart {
 
     private final PriceCalculator priceCalculator;
-    List<Product> products = new ArrayList<>();
+    Map<Product, Integer> products = new HashMap<>();
     private double cartDiscountPercentage = 0;
 
     BigDecimal productDiscount = BigDecimal.ZERO;
@@ -18,14 +18,14 @@ public class ShoppingCart {
     }
 
     public void addProduct(Product product) {
-        products.add(product);
+        products.merge(product, 1, Integer::sum);
     }
 
     public void removeProduct(Product product){
         products.remove(product);
     }
 
-    public List<Product> getProducts() {
+    public Map<Product, Integer> getProducts() {
         return products;
     }
 
