@@ -67,17 +67,12 @@ class BookingSystemTest {
 
     }
 
-    /**
-     * Create "Mock" booking in order to maintain single line of responsibility.
-     * If test fails it is because the cancellation failed - not because the booking failed.
-     */
+
     @Test
     void cancelExistingBooking() {
         String bookingId = "1";
 
-        Booking booking = mock(Booking.class);
-        when(booking.getId()).thenReturn(bookingId);
-        when(booking.getStartTime()).thenReturn(VALID_START_TIME);
+        Booking booking = new Booking(bookingId, ROOM_ID, VALID_START_TIME, VALID_END_TIME);
         room.addBooking(booking);
 
         when(roomRepository.findAll()).thenReturn(List.of(room));
