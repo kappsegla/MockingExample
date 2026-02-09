@@ -47,7 +47,9 @@ class ShoppingCartTest {
     void shouldBeAbleToSpecifyHowManyProductsToAdd() {
         shoppingCart.addProducts(product, 4);
 
-        assertThat(shoppingCart.products).hasSize(5);
+        assertThat(shoppingCart.products)
+                .hasSize(1)
+                .containsEntry(product, 5);
     }
 
     @Test
