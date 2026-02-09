@@ -28,7 +28,7 @@ class ShoppingCartTest {
     @BeforeEach
     void startup(){
         product = new Product("Avocado", PRODUCT_PRICE);
-        shoppingCart.addProduct(product);
+        shoppingCart.addProducts(product, 1);
     }
 
     /**
@@ -80,7 +80,7 @@ class ShoppingCartTest {
         BigDecimal price = BigDecimal.valueOf(4);
         Product banana = new Product("banana", price);
 
-        shoppingCart.addSeveralProducts(banana, 4);
+        shoppingCart.addProducts(banana, 4);
 
         assertThat(shoppingCart.products).hasSize(5);
     }

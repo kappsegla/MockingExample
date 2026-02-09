@@ -17,8 +17,8 @@ public class ShoppingCart {
         this.priceCalculator = priceCalculator;
     }
 
-    public void addProduct(Product product) {
-        products.merge(product, 1, Integer::sum);
+    public void addProducts(Product product, Integer quantity) {
+        products.merge(product, quantity, Integer::sum);
     }
 
     public void removeProduct(Product product){
@@ -35,9 +35,5 @@ public class ShoppingCart {
 
     public void applyDiscountToCart(double discountPercentage) {
         this.cartDiscountPercentage = discountPercentage;
-    }
-
-    public void addSeveralProducts(Product product, int quantity) {
-
     }
 }
