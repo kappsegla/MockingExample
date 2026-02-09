@@ -37,4 +37,7 @@ public class ShoppingCart {
         this.cartDiscountPercentage = discountPercentage;
     }
 
+    public void addSeveralProducts(Product product, int quantity) {
+
+    }
 }
