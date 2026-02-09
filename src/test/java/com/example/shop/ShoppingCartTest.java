@@ -2,21 +2,31 @@ package com.example.shop;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@ExtendWith(MockitoExtension.class)
 class ShoppingCartTest {
 
+    @Mock
+    PriceCalculator priceCalculator;
+
+    @InjectMocks
     ShoppingCart shoppingCart;
+
     Product product;
 
     private static final BigDecimal PRODUCT_PRICE = BigDecimal.valueOf(14);
 
     @BeforeEach
     void startup(){
-        shoppingCart = new ShoppingCart();
         product = new Product("Avocado", PRODUCT_PRICE);
         shoppingCart.addProduct(product);
     }
@@ -38,23 +48,16 @@ class ShoppingCartTest {
         assertThat(shoppingCart.getProducts()).isEmpty();
     }
 
-    /**
-     * Product price (constant) is 14
-     */
-    @Test
-    void calculateTotalPriceCorrectly() {
-        assertThat(shoppingCart.getTotalPrice()).isEqualByComparingTo("14");
-    }
-
-    @Test
-    void discountShouldLowerProductPrice() {
-        shoppingCart.applyDiscountToProduct(product, 50);
-        assertThat(shoppingCart.getTotalPrice()).isEqualByComparingTo("7");
-    }
 
     @Test
     void discountShouldLowerShoppingCartsTotalPrice() {
-        shoppingCart.applyDiscountToCart(33);
-        assertThat(shoppingCart.getTotalPrice()).isEqualByComparingTo("9.38");
+        double discount = 33;
+        BigDecimal expectedValue = BigDecimal.valueOf(9.38);
+
+        Mockito.when(priceCalculator.getTotalPrice(shoppingCart.getProducts(), discount))
+                .thenReturn(expectedValue);
+
+        shoppingCart.applyDiscountToCart(discount);
+        assertThat(shoppingCart.getTotalPrice()).isEqualByComparingTo(expectedValue);
     }
 }

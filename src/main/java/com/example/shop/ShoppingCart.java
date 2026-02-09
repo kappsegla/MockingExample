@@ -7,10 +7,15 @@ import java.util.List;
 
 public class ShoppingCart {
 
+    private final PriceCalculator priceCalculator;
     List<Product> products = new ArrayList<>();
+    private double cartDiscountPercentage = 0;
 
     BigDecimal productDiscount = BigDecimal.ZERO;
-    double cartDiscountPercentage = 0;
+
+    public ShoppingCart(PriceCalculator priceCalculator){
+        this.priceCalculator = priceCalculator;
+    }
 
     public void addProduct(Product product) {
         products.add(product);
@@ -25,26 +30,11 @@ public class ShoppingCart {
     }
 
     public BigDecimal getTotalPrice(){
-        BigDecimal totalPrice = BigDecimal.ZERO;
-        for(Product p : products)
-            totalPrice = totalPrice.add(p.price);
-
-        totalPrice = calculateDiscount(totalPrice, cartDiscountPercentage).subtract(productDiscount);
-
-        return totalPrice.setScale(2, RoundingMode.HALF_UP);
+        return priceCalculator.getTotalPrice(products, cartDiscountPercentage);
     }
-
-    public void applyDiscountToProduct(Product product, double discountPercentage) {
-        BigDecimal originalPrice = product.price;
-        productDiscount = calculateDiscount(originalPrice, discountPercentage);
-    }
-
 
     public void applyDiscountToCart(double discountPercentage) {
         this.cartDiscountPercentage = discountPercentage;
     }
 
-    public BigDecimal calculateDiscount(BigDecimal originalPrice, double discountPercentage){
-        return originalPrice.multiply(BigDecimal.valueOf(1 - discountPercentage / 100));
-    }
 }
