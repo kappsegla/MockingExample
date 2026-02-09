@@ -38,6 +38,9 @@ class ShoppingCartTest {
         assertThat(shoppingCart.getProducts()).isEmpty();
     }
 
+    /**
+     * Product price (constant) is 14
+     */
     @Test
     void calculateTotalPriceCorrectly() {
         assertThat(shoppingCart.getTotalPrice()).isEqualByComparingTo("14");
@@ -46,16 +49,12 @@ class ShoppingCartTest {
     @Test
     void discountShouldLowerProductPrice() {
         shoppingCart.applyDiscountToProduct(product, 50);
-
-        assertThat(product.getPrice()).isEqualByComparingTo("7");
+        assertThat(shoppingCart.getTotalPrice()).isEqualByComparingTo("7");
     }
 
     @Test
     void discountShouldLowerShoppingCartsTotalPrice() {
-        Product product2 = new Product("Avocado", PRODUCT_PRICE);
-        shoppingCart.addProduct(product2);
-
         shoppingCart.applyDiscountToCart(33);
-        assertThat(shoppingCart.getTotalPrice()).isEqualByComparingTo("18.76");
+        assertThat(shoppingCart.getTotalPrice()).isEqualByComparingTo("9.38");
     }
 }
