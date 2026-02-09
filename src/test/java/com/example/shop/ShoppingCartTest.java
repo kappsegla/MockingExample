@@ -61,6 +61,11 @@ class ShoppingCartTest {
     }
 
     @Test
+    void discountToProductShouldLowerShoppingCartsTotalPrice() {
+
+    }
+
+    @Test
     void discountShouldLowerShoppingCartsTotalPrice() {
         double discount = 33;
         BigDecimal expectedValue = BigDecimal.valueOf(9.38);
