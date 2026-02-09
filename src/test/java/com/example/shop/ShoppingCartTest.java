@@ -48,6 +48,17 @@ class ShoppingCartTest {
         assertThat(shoppingCart.getProducts()).isEmpty();
     }
 
+    /**
+     * Since there is only one product in the shopping cart the expected value is
+     * the product price (constant)
+     */
+    @Test
+    void calculateTotalPriceCorrectly() {
+        Mockito.when(priceCalculator.getTotalPrice(shoppingCart.getProducts(), 0))
+                .thenReturn(PRODUCT_PRICE);
+
+        assertThat(shoppingCart.getTotalPrice()).isEqualByComparingTo(PRODUCT_PRICE);
+    }
 
     @Test
     void discountShouldLowerShoppingCartsTotalPrice() {
