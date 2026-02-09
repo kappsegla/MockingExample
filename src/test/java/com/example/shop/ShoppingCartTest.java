@@ -44,7 +44,7 @@ class ShoppingCartTest {
     void removeProductFromShoppingCart() {
         assertThat(shoppingCart.getProducts()).hasSize(1);
 
-        shoppingCart.removeProduct(product);
+        shoppingCart.removeProduct(product, 1);
         assertThat(shoppingCart.getProducts()).isEmpty();
     }
 
