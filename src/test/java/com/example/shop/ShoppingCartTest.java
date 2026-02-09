@@ -61,19 +61,14 @@ class ShoppingCartTest {
     }
 
     @Test
-    void discountToProductShouldLowerShoppingCartsTotalPrice() {
-
-    }
-
-    @Test
     void discountShouldLowerShoppingCartsTotalPrice() {
-        double discount = 33;
+        double discountPercentage = 33;
         BigDecimal expectedValue = BigDecimal.valueOf(9.38);
 
-        Mockito.when(priceCalculator.getTotalPrice(shoppingCart.getProducts(), discount))
+        Mockito.when(priceCalculator.getTotalPrice(shoppingCart.getProducts(), discountPercentage))
                 .thenReturn(expectedValue);
 
-        shoppingCart.applyDiscountToCart(discount);
+        shoppingCart.applyDiscountToCart(discountPercentage);
         assertThat(shoppingCart.getTotalPrice()).isEqualByComparingTo(expectedValue);
     }
 }
