@@ -41,11 +41,22 @@ class ShoppingCartTest {
     }
 
     @Test
-    void removeProductFromShoppingCart() {
+    void removeAllProductsFromShoppingCart() {
         assertThat(shoppingCart.getProducts()).hasSize(1);
 
         shoppingCart.removeProduct(product, 1);
         assertThat(shoppingCart.getProducts()).isEmpty();
+    }
+
+    @Test
+    void removeSomeProductsFromShoppingCart() {
+        product = new Product("Avocado", PRODUCT_PRICE);
+        shoppingCart.addProducts(product, 1);
+
+        assertThat(shoppingCart.getProducts()).hasSize(2);
+
+        shoppingCart.removeProduct(product, 1);
+        assertThat(shoppingCart.getProducts()).hasSize(1);
     }
 
     /**
